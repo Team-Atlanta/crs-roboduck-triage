@@ -1,0 +1,32 @@
+name: crs-roboduck-triage
+type:
+  - bug-finding-triage
+version: 1.0.0
+docker_registry: local
+
+prepare_phase:
+  hcl: oss-crs/docker-bake.hcl
+
+target_build_phase:
+  - name: build
+    dockerfile: oss-crs/dockerfiles/builder.Dockerfile
+    outputs:
+      - build
+
+crs_run_phase:
+  triage:
+    dockerfile: oss-crs/dockerfiles/runner.Dockerfile
+
+required_llms:
+  - gpt-4o-mini-2024-07-18
+
+supported_target:
+  mode:
+    - full
+    - delta
+  language:
+    - c
+  sanitizer:
+    - address
+  architecture:
+    - x86_64
